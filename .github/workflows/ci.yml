@@ -19,11 +19,12 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install toolchain (cached)
-        uses: awalsh128/cache-apt-pkgs-action@latest
-        with:
-          packages: clang lld nasm qemu-system-x86
-          version: 1
+      - name: Install toolchain
+        timeout-minutes: 5
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y clang lld nasm qemu-system-x86
+          clang --version && ld.lld --version && nasm -v && qemu-system-x86_64 --version
 
       - name: Cache Limine
         uses: actions/cache@v4
