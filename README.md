@@ -9,6 +9,7 @@
 ![Boot: BIOS and UEFI](https://img.shields.io/badge/boot-BIOS%20%2B%20UEFI-26324A)
 ![Languages: C, Assembly, Rust](https://img.shields.io/badge/C%20%C2%B7%20Assembly%20%C2%B7%20Rust-B35F1A)
 
+[**Download**](https://github.com/Siddhesh-source/BharatOS/releases/latest) ·
 [**Watch the demo**](docs/demo/bharatos-demo.mp4) ·
 [Run it](#run-it) ·
 [How it works](#how-it-works) ·
@@ -85,6 +86,17 @@ move to user mode without a rewrite, which is the [next big step](WAY_AHEAD.md).
 
 ## Run it
 
+**The quick way, with nothing to build:**
+
+1. Install [QEMU](https://www.qemu.org/download/), the free program that runs BharatOS in a window.
+   On Windows: `winget install SoftwareFreedomConservancy.QEMU`
+2. [Download the latest release](https://github.com/Siddhesh-source/BharatOS/releases/latest) and unzip it.
+3. On Windows, double-click `start-windows.bat`. On Linux or macOS, run `sh start.sh`.
+
+Type any name to log in. Press F12 for a guided tour.
+
+### Build it yourself
+
 You need Python 3.9+, Clang and LLD, NASM and QEMU. Rust is optional.
 
 ```bash
@@ -93,8 +105,6 @@ cd BharatOS
 python scripts/fetch_limine.py     # once, to get the bootloader
 python build.py demo               # opens the desktop in a QEMU window
 ```
-
-Type any name to log in. Press F12 for a guided tour.
 
 <details>
 <summary><b>Installing the tools</b></summary>
